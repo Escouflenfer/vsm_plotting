@@ -1,0 +1,10 @@
+pathlib
+plotly
+xarray
+numpy
+pandas
+scipy
+ipykernel
+pillow
+nbformat>=4.2.0
+ipywidgets

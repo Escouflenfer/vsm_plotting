@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=42"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vsm-squid-visualizer"
+version = "0.1.0"
+description = "Interactive visualization and analysis of VSM-SQUID data"
+readme = "README.md"
+requires-python = ">=3.12.2"
+license = {text = "MIT"}
+authors = [
+    {name = "William Rigaut"},
+]
+
+dependencies = [
+    "pathlib",
+    "plotly",
+    "xarray",
+    "numpy",
+    "pandas",
+    "scipy",
+    "ipykernel",
+    "pillow",
+    "nbformat>=4.2.0",
+    "ipywidgets",
+    "anywidget",
+]

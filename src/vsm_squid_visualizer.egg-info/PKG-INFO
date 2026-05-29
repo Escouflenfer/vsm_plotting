@@ -1,0 +1,18 @@
+Metadata-Version: 2.4
+Name: vsm-squid-visualizer
+Version: 0.1.0
+Summary: Interactive visualization and analysis of VSM-SQUID data
+Author: William Rigaut
+License: MIT
+Requires-Python: >=3.12.2
+Description-Content-Type: text/markdown
+Requires-Dist: pathlib
+Requires-Dist: plotly
+Requires-Dist: xarray
+Requires-Dist: numpy
+Requires-Dist: pandas
+Requires-Dist: scipy
+Requires-Dist: ipykernel
+Requires-Dist: pillow
+Requires-Dist: nbformat>=4.2.0
+Requires-Dist: ipywidgets
