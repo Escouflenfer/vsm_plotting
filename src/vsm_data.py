@@ -47,7 +47,7 @@ def split_branches(df: pd.DataFrame) -> Tuple[pd.DataFrame, pd.DataFrame]:
     descending = df.iloc[:min_idx + 1].copy()
     ascending = df.iloc[min_idx:].copy()
     descending = descending.sort_values(by="Magnetic Field (Oe)", ascending=False)
-    ascending = ascending.sort_values(by="Magnetic Field (Oe)")
+    ascending = ascending.sort_values(by="Magnetic Field (Oe)", ascending=True)
     return ascending, descending
 
 def interpolate_uniform_step(df: pd.DataFrame, step: int = 100) -> pd.DataFrame:

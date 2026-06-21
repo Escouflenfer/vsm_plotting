@@ -1,6 +1,7 @@
 import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
+import plotly.express as px
 import ipywidgets as widgets
 from IPython.display import display, clear_output
 from src.vsm_data import load_all_data, normalize_moment, extract_coercivity, calculate_derivative
@@ -102,8 +103,9 @@ class VsmDisplay:
         datasets = load_all_data(self.folderpath)
         self.fig = go.FigureWidget()
         self.hc_values = {}
+        color_map = {}
 
-        for name, df in datasets.items():
+        for i, (name, df) in enumerate(datasets.items()):
             df_plot = df.copy()
 
             if self.normalize_toggle.value:
@@ -127,13 +129,16 @@ class VsmDisplay:
             y_label = "M/Ms" if self.normalize_toggle.value else "Moment (emu)"
 
             # Main trace (moment)
-            self.fig.add_trace(go.Scatter(
-                x=x,
-                y=y,
-                mode="lines+markers",
-                name=name,
-                yaxis="y1"
-            ))
+            self.fig.add_trace(
+                go.Scatter(
+                    x=x,
+                    y=y,
+                    mode="lines+markers",
+                    name=name,
+                    line=dict(color=px.colors.qualitative.Plotly[i%10]),
+                    yaxis="y1"
+                )
+            )
 
             # Derivative trace
             if self.derivative_toggle.value:
@@ -154,37 +159,37 @@ class VsmDisplay:
                     y=df_deriv["Derivative"],
                     mode="lines",
                     name=deriv_label,
-                    line=dict(dash="dot"),
+                    line=dict(dash="dot", color=px.colors.qualitative.Plotly[i%10]),
                     yaxis="y2"
                 ))
 
                 self.fig.update_layout(
                     yaxis2=dict(
-                        title=dict(text="Derivative", font=dict(size=18)),
+                        title=dict(text="Derivative", font=dict(size=24)),
                         overlaying="y",
                         side="right",
-                        tickfont=dict(size=18),
+                        tickfont=dict(size=24),
                         visible=self.derivative_toggle.value
                     ),
                 )
 
         self.fig.update_layout(
             xaxis=dict(
-                title=dict(text=x_label, font=dict(size=18)),
-                tickfont=dict(size=18),
+                title=dict(text=x_label, font=dict(size=24)),
+                tickfont=dict(size=24),
             ),
             yaxis=dict(
-                title=dict(text=y_label, font=dict(size=18)),
+                title=dict(text=y_label, font=dict(size=24)),
                 side="left",
                 position=0,
-                tickfont=dict(size=18),
+                tickfont=dict(size=24),
             ),
-            width=1400,
+            width=1600,
             height=800,
             legend=dict(
                 x=1.10,
                 y=1,
-                font=dict(size=12)
+                font=dict(size=16)
             )
         )
 
